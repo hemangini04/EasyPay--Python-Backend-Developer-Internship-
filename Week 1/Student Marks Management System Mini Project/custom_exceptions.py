@@ -1,2 +1,0 @@
-class StudentAlreadyExistsError(Exception):
-    pass
