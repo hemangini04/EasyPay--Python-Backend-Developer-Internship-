@@ -2,19 +2,59 @@ def accept_subject_marks():
 
     marks = {}
 
-    subjects = int(input("Enter number of subjects: "))
+    while True:
+
+        try:
+            subjects = int(input("\nEnter number of subjects: "))
+
+            if subjects <= 0:
+                raise ValueError("Number of subjects must be greater than zero.")
+
+            break
+
+        except ValueError as e:
+            print("Invalid input:", e)
 
     for i in range(subjects):
 
-        subject = input(f"Enter subject {i + 1}: ")
+        while True:
 
-        mark = float(input(f"Enter marks for {subject}: "))
+            subject = input(
+                f"\nEnter subject {i + 1}: "
+            ).strip()
 
-        if mark < 0 or mark > 100:
-            print("Invalid marks!")
-            return None
+            if not subject:
+                print("Subject name cannot be empty!")
+                continue
 
-        marks[subject] = mark
+            if not all(char.isalpha() or char.isspace() for char in subject):
+                print("Subject name should contain only alphabets!")
+                continue
+
+            if subject in marks:
+                print("Subject already entered!")
+                continue
+
+            break
+
+        while True:
+
+            try:
+
+                mark = float(
+                    input(f"Enter marks for {subject}: ")
+                )
+
+                if mark < 0 or mark > 100:
+                    raise ValueError("Marks must be between 0 and 100.")
+
+                marks[subject] = mark
+
+                break
+
+            except ValueError as e:
+
+                print("Invalid marks:", e)
 
     return marks
 
